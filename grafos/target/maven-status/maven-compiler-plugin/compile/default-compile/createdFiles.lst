@@ -1,0 +1,6 @@
+com/ifrn/Model/Vertices.class
+com/ifrn/Service/LerArquivosTxt.class
+com/ifrn/Service/Grafo.class
+com/ifrn/Controller/Main.class
+com/ifrn/Service/BuscarMenorCaminho.class
+com/ifrn/Model/Arestas.class
