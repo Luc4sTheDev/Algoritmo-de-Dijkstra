@@ -19,56 +19,89 @@ public class Grafo {
    }
 
 
-   public void adicionarAresta(String origem, String destino, double peso){
+   public void adicionarAresta(String origem, String destino, double peso) {
 
-   /* 
-   Buscar o vertice, confirmar se ele existe se sim -> não entra no if, se não -> cria ele e após adiciona a ligação
-      if () {
-         
+      if (peso <= 0) {
+         System.out.println("ERRO: Peso invalido, não pode ser negativo, nem 0!!");
+         return;
       }
-   */
 
-   
-         Vertices inicio = new Vertices(origem);
-         Vertices fim = new Vertices(destino);
-         
-         Arestas arestas = new Arestas(peso, inicio, fim);
+      Vertices inicio = new Vertices(origem);
+      Vertices fim = new Vertices(destino);
 
-         listAdjacencias.get(inicio).add(arestas);
-      
+      listAdjacencias.putIfAbsent(inicio, new ArrayList<>());
+      listAdjacencias.putIfAbsent(fim, new ArrayList<>());
 
+
+      List<Arestas> arestas = listAdjacencias.get(inicio);
+
+      for (Arestas aresta : arestas) {
+         if (aresta.destino().equals(fim)) {
+            System.out.println("Inválido: relação já existente!");
+            return;
+         }
+      }
+
+      Arestas novaAresta = new Arestas(peso, inicio, fim);
+      arestas.add(novaAresta);
    }
+   
+   public Vertices buscarVertice(Vertices vertice){
 
-   public void removerVertice()	{
+      for (Map.Entry<Vertices, List<Arestas>> auxi : listAdjacencias.entrySet()) {
+         if (auxi.getKey().equals(vertice)) {
+            return auxi.getKey();
+         }
+      }
+      return null;
+   }
+   
+   public List<Vertices> buscarVizinhos(Vertices vertice){
+      
+      List<Vertices> vizinhos = new ArrayList<>();
+
+      for (Map.Entry<Vertices, List<Arestas>> auxi : listAdjacencias.entrySet()) {
+         if (auxi.getKey().equals(vertice)) {
+            for (Arestas arestas : auxi.getValue()) {
+               vizinhos.add(arestas.destino());         
+            }
+         }
+      }
+
+      return vizinhos;
+   }
+   /* NÂO SEI SE PRECISA:
+
+   public void removerVertice(){
 
    }
 
    public void removerAresta(){
 
    }
+   */
+  
+   public boolean existeAresta(Arestas arestas){
 
-   public void buscarVertice(){
+      for (Map.Entry<Vertices, List<Arestas>> list: listAdjacencias.entrySet()) {
+         if (list.getValue().contains(arestas)) {
+            return true;
+         }
+      }
 
-   }
-
-   public void buscarVizinhos(){
-
-   }
-
-   public void existeVertice(){
-
-   }
-
-   public void existeAresta()	{
-
+      return false;
+      
    }
 
    public void imprimirGrafo(){
-
+      if (listAdjacencias.isEmpty()) {
+         System.out.println("O grafo está vazio no momento!");
+         return;
+      }
+      for (Map.Entry<Vertices, List<Arestas>> list: listAdjacencias.entrySet()) {
+         System.out.println("Vertice: " + list.getKey() + " -> Aresta: " + list.getValue());
+      }
    }
-   
-   
-
 
     
 }
