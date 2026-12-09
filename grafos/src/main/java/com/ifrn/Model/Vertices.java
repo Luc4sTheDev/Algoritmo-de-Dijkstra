@@ -1,5 +1,5 @@
 package com.ifrn.Model;
 
-public record Vertices(String nome) {
-
-} 
+public record Vertices(
+    int linha, 
+    int coluna) {} 

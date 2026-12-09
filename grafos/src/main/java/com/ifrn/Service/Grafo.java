@@ -19,31 +19,25 @@ public class Grafo {
    }
 
 
-   public void adicionarAresta(String origem, String destino, double peso) {
+  public void adicionarAresta(Vertices origem, Vertices destino, double peso) {
+    if (peso <= 0) {
+        System.out.println("ERRO: Peso invalido, não pode ser negativo, nem 0!!");
+        return;
+    }
 
-      if (peso <= 0) {
-         System.out.println("ERRO: Peso invalido, não pode ser negativo, nem 0!!");
-         return;
-      }
+    listAdjacencias.putIfAbsent(origem, new ArrayList<>());
+    listAdjacencias.putIfAbsent(destino, new ArrayList<>());
 
-      Vertices inicio = new Vertices(origem);
-      Vertices fim = new Vertices(destino);
+    List<Arestas> arestas = listAdjacencias.get(origem);
 
-      listAdjacencias.putIfAbsent(inicio, new ArrayList<>());
-      listAdjacencias.putIfAbsent(fim, new ArrayList<>());
-
-
-      List<Arestas> arestas = listAdjacencias.get(inicio);
-
-      for (Arestas aresta : arestas) {
-         if (aresta.destino().equals(fim)) {
+    for (Arestas aresta : arestas) {
+        if (aresta.destino().equals(destino)) {
             System.out.println("Inválido: relação já existente!");
             return;
-         }
-      }
+        }
+    }
 
-      Arestas novaAresta = new Arestas(peso, inicio, fim);
-      arestas.add(novaAresta);
+    arestas.add(new Arestas(peso, origem, destino));
    }
    
    public Vertices buscarVertice(Vertices vertice){
@@ -80,6 +74,10 @@ public class Grafo {
 
    }
    */
+
+   public List<Arestas> getArestas(Vertices vertice) {
+    return listAdjacencias.getOrDefault(vertice, List.of());
+   }
   
    public boolean existeAresta(Arestas arestas){
 
