@@ -99,7 +99,5 @@ public class Grafo {
       for (Map.Entry<Vertices, List<Arestas>> list: listAdjacencias.entrySet()) {
          System.out.println("Vertice: " + list.getKey() + " -> Aresta: " + list.getValue());
       }
-   }
-
-    
+   }   
 }

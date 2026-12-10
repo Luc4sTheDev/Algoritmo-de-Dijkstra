@@ -1,11 +1,11 @@
 package com.ifrn.Service;
 
-import com.ifrn.Model.Arestas;
+import java.util.List;
 import com.ifrn.Model.Vertices;
 
 public record DadosMap(
     char[][] matriz,
     Grafo grafo,
-    Vertices inicio,
+    List<Vertices> inicios,
     Vertices fim
 ) {}
