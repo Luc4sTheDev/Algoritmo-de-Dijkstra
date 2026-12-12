@@ -11,19 +11,11 @@ Pathfinding de inimigos (NPCs) em um mapa de jogo: encontrar o caminho de menor 
 
 JDK 16 ou superior.
 
-## Compilar
-
-Na pasta que contém a pasta `grafos`:
-
-```
-javac -encoding UTF-8 -d out grafos/src/main/java/com/ifrn/Controller/*.java grafos/src/main/java/com/ifrn/Model/*.java grafos/src/main/java/com/ifrn/Service/*.java grafos/src/main/java/com/ifrn/View/*.java
-```
-
 ## Executar
 
-```
-java -cp out com.ifrn.Controller.Main
-```
+1. Abra a pasta do projeto no VS Code.
+2. Abra `grafos/src/main/java/com/ifrn/Controller/Main.java`.
+3. Aperte F5.
 
 Abre com `mapa02.txt`. Para usar outro mapa, clique em "Carregar Mapa" e escolha o arquivo .txt.
 
